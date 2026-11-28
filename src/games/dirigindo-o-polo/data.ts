@@ -6,4 +6,5 @@ export const routeDefinitions: readonly RouteDefinition[] = [
   {id:'casa-vo-antonia',name:'Casa da vó Antônia',icon:'🏡',destination:'Casa da vó Antônia',file:'casa-vo-antonia.geojson'},
   {id:'casa-vo-fatima',name:'Casa da vó Fátima',icon:'🌷',destination:'Casa da vó Fátima',file:'casa-vo-fatima.geojson'},
   {id:'estadio-morumbi',name:'Estádio Morumbi',icon:'⚽',destination:'Estádio Morumbi',file:'estadio-morumbi.geojson'},
+  {id:'escola-augusto-figueiredo',name:'Escola Augusto Figueiredo',icon:'🏫',destination:'Escola Augusto Figueiredo',file:'escola-augusto-figueiredo.geojson'},
 ];
