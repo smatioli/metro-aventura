@@ -5,6 +5,7 @@ Portal de jogos que reúne experiências simples, acessíveis e com poucos contr
 ## Jogos
 
 - **Metrô Aventura** — disponível em `/metro-aventura/`.
+- **Metrô no Mapa** — disponível em `/metro-no-mapa/`. A mesma viagem com vista aérea sobre um mapa de ruas. [Fontes da cartografia](docs/metro-no-mapa.md).
 - **Quem é Quem** — jogo de adivinhação visual e falado em `/quem-e-quem/`, com os temas Jornalistas e Jogadores e Times.
 - **Sílabas** — oficina de palavras organizada em seis conjuntos em `/silabas/`.
 

@@ -9,9 +9,16 @@ export interface SaveGame {
   fleetId: FleetId;
   direction: 1 | -1;
   stationIndex: number;
+  stationName?: string;
 }
 
 export const SAVE_KEY = "metro-aventura-save-v1";
+
+// Origins for directions 1 and -1 in saves that stored only a station index.
+const legacyOrigins: Partial<Record<LineId, readonly [string, string]>> = {
+  "2": ["Vila Prudente", "Vila Madalena"],
+  "15": ["Vila Prudente", "Jardim Colonial"]
+};
 
 export function nextView(view: View, direction: 1 | -1): View {
   const views: View[] = ["side", "interior", "cab"];
@@ -26,6 +33,18 @@ export function nextStation(index: number, direction: 1 | -1, total: number): nu
 
 export function routeFor(stations: string[], direction: 1 | -1): string[] {
   return direction === 1 ? [...stations] : [...stations].reverse();
+}
+
+export function resumeStationIndex(saved: SaveGame, route: string[]): number {
+  let completedIndex = saved.stationIndex;
+  if (saved.stationName !== undefined) {
+    const namedIndex = route.indexOf(saved.stationName);
+    if (namedIndex >= 0) completedIndex = namedIndex;
+  } else {
+    const formerOrigin = legacyOrigins[saved.lineId]?.[saved.direction === 1 ? 0 : 1];
+    if (formerOrigin !== undefined) completedIndex += Math.max(0, route.indexOf(formerOrigin));
+  }
+  return Math.min(completedIndex + 1, route.length - 1);
 }
 
 export function speedAtProgress(progress: number, maximum = 70): number {

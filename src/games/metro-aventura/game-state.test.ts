@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { distinctKeys, driveChoices, nextStation, nextView, routeFor, shuffleOutOfOrder, shuffleSeeded, speedAtProgress } from "./game-state";
+import { distinctKeys, driveChoices, nextStation, nextView, resumeStationIndex, routeFor, shuffleOutOfOrder, shuffleSeeded, speedAtProgress } from "./game-state";
 import { companies, connectingLines, cptmFleetMatrix, firstSyllable, firstSyllableFor, lines, platformSideFor, platformSides, syllabify, syllablesFor } from "./data";
 
 describe("journey rules", () => {
@@ -26,7 +26,52 @@ describe("journey rules", () => {
   });
 
   it("contains every station in the prototype routes", () => {
-    expect(lines.map(line => line.stations.length)).toEqual([23, 14, 18, 11, 17, 17, 22, 21, 15, 17, 13, 3, 11, 7]);
+    expect(lines.map(line => line.stations.length)).toEqual([23, 22, 18, 11, 17, 17, 22, 21, 15, 17, 13, 3, 14, 7]);
+  });
+
+  it("includes the Linha 2 extension from Vila Prudente to Penha in geographic order", () => {
+    const stations = lines.find(line => line.id === "2")!.stations;
+    expect(routeFor(stations, -1).slice(-9)).toEqual([
+      "Vila Prudente", "Orfanato", "Santa Clara", "Anália Franco", "Vila Formosa",
+      "Santa Isabel", "Guilherme Giorgi", "Aricanduva", "Penha"
+    ]);
+    expect(routeFor(stations, 1)[0]).toBe("Penha");
+    expect(routeFor(stations, 1).at(-1)).toBe("Vila Madalena");
+    expect(connectingLines("Penha", "2").map(line => line.id)).toEqual(["3"]);
+    expect(connectingLines("Penha", "3").map(line => line.id)).toEqual(["2"]);
+  });
+
+  it("resumes Linha 2 saves made before the extension in either direction", () => {
+    const stations = lines.find(line => line.id === "2")!.stations;
+    const saved = { lineId: "2", fleetId: "A", stationIndex: 1 } as const;
+    const westbound = routeFor(stations, 1);
+    const eastbound = routeFor(stations, -1);
+    expect(westbound[resumeStationIndex({ ...saved, direction: 1 }, westbound)]).toBe("Sacomã");
+    expect(eastbound[resumeStationIndex({ ...saved, direction: -1 }, eastbound)]).toBe("Clínicas");
+    expect(eastbound[resumeStationIndex({ ...saved, direction: -1, stationIndex: 13 }, eastbound)]).toBe("Orfanato");
+  });
+
+  it("includes the Linha 15 extensions in geographic order in both directions", () => {
+    const stations = lines.find(line => line.id === "15")!.stations;
+    expect(routeFor(stations, 1).slice(0, 2)).toEqual(["Ipiranga", "Vila Prudente"]);
+    expect(routeFor(stations, 1).slice(-3)).toEqual(["Jardim Colonial", "Boa Esperança", "Jacu-Pêssego"]);
+    expect(routeFor(stations, -1).slice(0, 3)).toEqual(["Jacu-Pêssego", "Boa Esperança", "Jardim Colonial"]);
+    expect(routeFor(stations, -1).slice(-2)).toEqual(["Vila Prudente", "Ipiranga"]);
+  });
+
+  it("resumes Linha 15 saves made before the expansion from the same completed station", () => {
+    const stations = lines.find(line => line.id === "15")!.stations;
+    const eastbound = routeFor(stations, 1);
+    const westbound = routeFor(stations, -1);
+    expect(eastbound[resumeStationIndex({ lineId: "15", fleetId: "M", direction: 1, stationIndex: 0 }, eastbound)]).toBe("Oratório");
+    expect(westbound[resumeStationIndex({ lineId: "15", fleetId: "M", direction: -1, stationIndex: 0 }, westbound)]).toBe("São Mateus");
+  });
+
+  it("resumes newer saves using the completed station name", () => {
+    const stations = lines.find(line => line.id === "15")!.stations;
+    const route = routeFor(stations, 1);
+    const saved = { lineId: "15", fleetId: "M", direction: 1, stationIndex: 0, stationName: "Boa Esperança" } as const;
+    expect(route[resumeStationIndex(saved, route)]).toBe("Jacu-Pêssego");
   });
 
   it("uses the approved fleet matrix", () => {

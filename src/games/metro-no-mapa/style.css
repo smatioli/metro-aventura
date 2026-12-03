@@ -1,0 +1,329 @@
+[data-journey-scene],
+.rail-scene,
+.rail-tiles,
+.rail-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.rail-scene {
+  overflow: hidden;
+  isolation: isolate;
+  color: #172b3a;
+  background-color: #e8e9df;
+  background-image: linear-gradient(#d6dace 1px, transparent 1px), linear-gradient(90deg, #d6dace 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.rail-tiles {
+  filter: saturate(.72) contrast(.91) brightness(1.06);
+}
+
+.rail-tiles img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  max-width: none;
+}
+
+.rail-overlay {
+  width: 100%;
+  height: 100%;
+}
+
+.rail-status,
+.rail-speed,
+.rail-attribution {
+  position: absolute;
+  border: 1px solid #fff;
+  background: #fffefa;
+  box-shadow: 0 4px 18px #23364029;
+}
+
+.rail-status {
+  top: 16px;
+  left: 16px;
+  display: grid;
+  gap: 3px;
+  padding: 10px 14px;
+  max-width: min(330px, 65%);
+  border-radius: 13px;
+  border-left: 5px solid var(--line);
+}
+
+.rail-perspective,
+.rail-detail {
+  color: #405362;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.rail-station {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 1.15;
+}
+
+.rail-speed {
+  top: 16px;
+  right: 16px;
+  padding: 8px 12px;
+  text-align: center;
+  border-radius: 13px;
+  font-size: .85rem;
+}
+
+.rail-speed strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-attribution {
+  right: 0;
+  bottom: 0;
+  max-width: 59%;
+  padding: 4px 8px;
+  border-top-left-radius: 8px;
+  text-align: right;
+  font: 11px/1.3 system-ui, sans-serif;
+}
+
+.rail-attribution a {
+  color: #284656;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .rail-status {
+    top: 10px;
+    left: 10px;
+  }
+
+  .rail-speed {
+    top: 10px;
+    right: 10px;
+  }
+
+  .rail-attribution {
+    max-width: calc(100% - 162px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-journey-scene] + .action-prompt {
+    animation: none;
+  }
+}
+
+.rail-stop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 37% 1fr;
+}
+
+.rail-stop-map {
+  position: relative;
+}
+
+.rail-stop-platform {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-top: 4px solid #263f4d;
+}
+
+.rail-stop-platform .platform {
+  height: 100%;
+  min-height: 0;
+}
+
+.rail-stop-platform .station-sign {
+  display: none;
+}
+
+.rail-stop-platform .platform-side {
+  top: 7px;
+  transform: scale(.72);
+}
+
+.rail-stop-platform .platform-side.left {
+  left: 8px;
+  transform-origin: top left;
+}
+
+.rail-stop-platform .platform-side.right {
+  right: 8px;
+  transform-origin: top right;
+}
+
+.rail-stop-platform .train-side {
+  bottom: 38px;
+  height: 63%;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .7fr) minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1fr) minmax(0, .5fr);
+  padding: 10px clamp(6px, 2vw, 22px);
+}
+
+.rail-stop-platform .train-nose,
+.rail-stop-platform .train-doors {
+  height: 100%;
+  min-height: 0;
+}
+
+.rail-stop-platform .driver-window,
+.rail-stop-platform .window {
+  height: clamp(24px, 6vh, 55px);
+  min-width: 0;
+}
+
+.rail-stop-platform .platform-edge {
+  height: 38px;
+  border-top-width: 7px;
+}
+
+.rail-stop-platform .door-caption {
+  bottom: 4px;
+  padding: 5px 12px;
+  white-space: nowrap;
+}
+
+.rail-stop-platform .passenger-flow {
+  bottom: 36px;
+  height: 125px;
+}
+
+.rail-stop-platform .passenger-message {
+  bottom: 40px;
+  white-space: nowrap;
+}
+
+.rail-stop-platform .train-doors span:first-child {
+  --rail-door-offset: -90%;
+}
+
+.rail-stop-platform .train-doors span:last-child {
+  --rail-door-offset: 90%;
+}
+
+.rail-stop-platform[data-door-motion="opening"] .train-doors span,
+.rail-stop-platform[data-door-motion="closing"] .train-doors span {
+  transition: none;
+  animation: rail-door-slide .55s ease-in-out both;
+}
+
+.rail-stop-platform[data-door-motion="closing"] .train-doors span {
+  animation-direction: reverse;
+}
+
+@keyframes rail-door-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--rail-door-offset)); }
+}
+
+.rail-stop-platform .person {
+  animation-duration: .95s;
+}
+
+.rail-stop-platform .person-one { animation-delay: .55s; }
+.rail-stop-platform .person-two { animation-delay: .7s; }
+.rail-stop-platform .person-three { animation-delay: 1.65s; }
+.rail-stop-platform .person-four { animation-delay: 1.8s; }
+
+.rail-stop + .action-prompt.doors {
+  inset: 10px 10px auto auto;
+  transform: scale(.68);
+  transform-origin: top right;
+  animation: none;
+}
+
+@media (max-width: 480px) {
+  .rail-stop .rail-status {
+    max-width: 49%;
+  }
+
+  .rail-stop-platform .fleet-mark b {
+    min-width: 0;
+    font-size: .7rem;
+  }
+
+  .rail-stop-platform .train-nose {
+    padding: 4px;
+  }
+
+  .rail-stop-platform .train-doors {
+    border-width: 3px;
+  }
+
+  .rail-stop + .action-prompt.doors {
+    transform: scale(.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-stop-platform .train-doors span,
+  .rail-stop-platform[data-door-motion] .train-doors span,
+  .rail-stop-platform .person {
+    animation: none;
+    transition: none;
+  }
+
+  .rail-stop-platform .person {
+    opacity: 1;
+  }
+
+  .rail-stop-platform .person-three { left: 33%; }
+  .rail-stop-platform .person-four { right: 13%; }
+}
+
+@media (max-width: 760px), (max-height: 520px) and (pointer: coarse) {
+  body:has(.map-journey) {
+    overflow-y: auto;
+  }
+
+  .map-journey {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+    padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .map-journey > footer {
+    display: none;
+  }
+
+  .map-journey .game-stage:not(.challenge-active) {
+    flex: none;
+    height: clamp(360px, calc(100svh - 224px), 640px);
+    min-height: 0;
+  }
+
+  .map-journey .rail-stop {
+    grid-template-rows: minmax(0, 1fr) minmax(195px, 46%);
+  }
+
+  .map-journey .touch-actions {
+    position: static;
+    display: flex;
+    padding: 0;
+    background: none;
+  }
+
+  .map-journey .metro-map {
+    order: 1;
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape) and (max-height: 520px),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  .map-journey .game-stage:not(.challenge-active) {
+    height: clamp(215px, calc(100svh - 150px), 350px);
+  }
+
+  .map-journey .rail-stop {
+    grid-template: minmax(0, 1fr) / 58% minmax(0, 1fr);
+  }
+
+  .map-journey .rail-stop-platform {
+    border-top: 0;
+    border-left: 4px solid #263f4d;
+  }
+}

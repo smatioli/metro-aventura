@@ -1,11 +1,14 @@
 import "./style.css";
 import { allFirstSyllables, companies, connectingLines, firstSyllableFor, fleetImages, fleetThemes, lines, platformSideFor, prototypeViewMedia, syllablesFor, type CompanyId, type FleetId } from "./data";
-import { SAVE_KEY, distinctKeys, driveChoices, nextView, routeFor, shuffleOutOfOrder, type JourneyPhase, type SaveGame, type Screen, type View } from "./game-state";
+import { SAVE_KEY, distinctKeys, driveChoices, nextView, resumeStationIndex, routeFor, shuffleOutOfOrder, type JourneyPhase, type SaveGame, type Screen, type View } from "./game-state";
 import { trainAudio } from "./train-audio";
+import { accelerationDuration, brakingDuration, type DriveStage, type JourneyScene } from "./journey-scene";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
-let screen: Screen = loadSave() ? "home" : "company";
+let scene: JourneyScene | undefined;
+let saveKey = SAVE_KEY;
+let screen: Screen = "company";
 let selection = 0;
 let company: CompanyId = "metro";
 let line = lines[0];
@@ -24,7 +27,6 @@ let headerMenuOpen = false;
 let speedKmh = 0;
 let speedTrend: "idle" | "accelerating" | "cruising" | "braking" = "idle";
 let speedInterval = 0;
-type DriveStage = "await-accelerate" | "accelerating" | "cruising" | "await-brake" | "braking";
 let driveStage: DriveStage = "await-accelerate";
 let randomDriveKeys = localStorage.getItem("metro-aventura-random-keys") === "true";
 let accelerateKey = "A";
@@ -47,12 +49,13 @@ let challengePlatformEnabled = localStorage.getItem("metro-aventura-challenge-pl
 let challengeSpellingEnabled = localStorage.getItem("metro-aventura-challenge-spelling") === "true";
 
 function loadSave(): SaveGame | null {
-  try { return JSON.parse(localStorage.getItem(SAVE_KEY) || "null") as SaveGame | null; }
+  try { return JSON.parse(localStorage.getItem(saveKey) || "null") as SaveGame | null; }
   catch { return null; }
 }
 
 function save(): void {
-  localStorage.setItem(SAVE_KEY, JSON.stringify({ lineId: line.id, fleetId: fleet, direction, stationIndex } satisfies SaveGame));
+  const stationName = currentRoute()[stationIndex];
+  localStorage.setItem(saveKey, JSON.stringify({ lineId: line.id, fleetId: fleet, direction, stationIndex, stationName } satisfies SaveGame));
 }
 
 function queueSpeech(text: string, lang = "pt-BR", rate = lang === "pt-BR" ? 0.78 : 0.76): void {
@@ -127,6 +130,7 @@ function shell(content: string, className = ""): void {
 }
 
 function render(): void {
+  if (screen !== "journey" || phase === "challenge") scene?.unmount();
   if (screen === "home") renderHome();
   else if (screen === "company") renderCompany();
   else if (screen === "line") renderLineSelect();
@@ -143,12 +147,12 @@ function renderHome(): void {
     `<button class="choice-card continue ${selection === 0 ? "selected" : ""}" data-home-action="continue"><div class="choice-icon">🚇</div><h2>Continuar</h2><p>Voltar para a viagem</p></button>`,
     `<button class="choice-card ${selection === 1 ? "selected" : ""}" data-home-action="new"><div class="choice-icon">🔵 🟢 🔴</div><h2>Nova viagem</h2><p>Escolher outra linha</p></button>`
   ];
-  shell(`<header><span class="eyebrow">METRÔ AVENTURA</span><h1>Vamos viajar?</h1></header><section class="choice-grid two">${cards.join("")}</section><footer>${keyHint(["←","→"], "escolher")}${keyHint(["ESPAÇO"], "confirmar")}</footer>`);
+  shell(`<header><span class="eyebrow">${scene ? "METRÔ NO MAPA" : "METRÔ AVENTURA"}</span><h1>Vamos viajar?</h1></header><section class="choice-grid two">${cards.join("")}</section><footer>${keyHint(["←","→"], "escolher")}${keyHint(["ESPAÇO"], "confirmar")}</footer>`);
   if (!saved) { screen = "company"; render(); }
 }
 
 function renderCompany(): void {
-  shell(`<header><span class="eyebrow">ESCOLHA A COMPANHIA</span><h1>Com qual trem vamos viajar?</h1></header><section class="company-grid">${companies.map((item, i) => `<button class="company-card ${selection === i ? "selected" : ""}" data-company-index="${i}" aria-label="Escolher ${item.name}"><img src="${item.logo}" alt="Logotipo ${item.name}"/><h2>${item.name}</h2></button>`).join("")}</section><footer>${keyHint(["←","→"], "escolher")}${keyHint(["ESPAÇO"], "confirmar")}</footer>`);
+  shell(`<header><span class="eyebrow">${scene ? "METRÔ NO MAPA" : "ESCOLHA A COMPANHIA"}</span><h1>Com qual trem vamos viajar?</h1></header><section class="company-grid">${companies.map((item, i) => `<button class="company-card ${selection === i ? "selected" : ""}" data-company-index="${i}" aria-label="Escolher ${item.name}"><img src="${item.logo}" alt="Logotipo ${item.name}"/><h2>${item.name}</h2></button>`).join("")}</section><footer>${keyHint(["←","→"], "escolher")}${keyHint(["ESPAÇO"], "confirmar")}</footer>`);
 }
 
 function renderLineSelect(): void {
@@ -173,8 +177,12 @@ function trainArt(): string {
   const fleetLabel = (company === "cptm" || company === "tictrens") ? `SÉRIE ${fleet}` : `FROTA ${fleet}`;
   if (view === "cab") return `<div class="photo-scene cab-photo" style="--photo:url('${prototypeViewMedia.cab}')"><div class="motion-lines" style="--speed:${speedKmh}"></div><div class="photo-vignette"></div><div class="cab-status"><span>PRÓXIMA ESTAÇÃO</span><strong>${currentRoute()[stationIndex]}</strong></div><div class="speed-panel ${speedTrend}" style="--speed-angle:${-120 + speedKmh * 3.42}deg"><div class="speed-dial"><i></i><div><strong data-speed>${speedKmh}</strong><span>km/h</span></div></div><div class="speed-trend"><b class="trend-arrow">${speedTrendIcon()}</b><span data-trend>${speedTrendText()}</span></div><div class="power-bars">${Array.from({length: 7}, (_, i) => `<i class="${i < Math.ceil(speedKmh / 10) ? "active" : ""}"></i>`).join("")}</div></div><div class="fleet-chip">${fleetLabel}</div></div>`;
   if (view === "interior") return `<div class="photo-scene interior-photo" style="--photo:url('${prototypeViewMedia.interior}')"><div class="photo-vignette"></div><div class="interior-route"><span>AGORA</span><strong>${currentRoute()[stationIndex]}</strong><b>→</b><span>DEPOIS</span><strong>${next}</strong></div><div class="fleet-chip">${fleetLabel}</div></div>`;
+  return platformArt();
+}
+
+function platformArt(stationary = false): string {
   const theme = fleetThemes[fleet];
-  return `<div class="platform illustrated-platform"><div class="station-sign">${currentRoute()[stationIndex]}</div><div class="platform-side ${currentPlatformSide()}"><span>${currentPlatformSide() === "right" ? "→" : "←"}</span><b>DESEMBARQUE</b><small>${platformSideLabel()}</small></div><div class="train-side fleet-${fleet.toLowerCase()} front-${theme.front} ${phase === "travelling" || phase === "arriving" ? "moving" : ""}" style="--fleet-body:${theme.body};--fleet-stripe:${theme.stripe};--fleet-accent:${theme.accent}"><div class="train-nose"><div class="driver-window"></div><div class="headlight"></div></div><div class="window"></div><div class="train-doors ${doorsOpen ? "open" : ""}"><span></span><span></span></div><div class="window"></div><div class="train-doors second ${doorsOpen ? "open" : ""}"><span></span><span></span></div><div class="fleet-mark company-${company}"><img src="${companyLogo()}" alt="Logotipo ${companyName()}"/><b>${fleet}</b></div></div>${doorsOpen && phase === "doors-open" ? `<div class="passenger-flow" aria-hidden="true"><div class="person exit person-one"><i></i><b></b></div><div class="person exit person-two"><i></i><b></b></div><div class="person enter person-three"><i></i><b></b></div><div class="person enter person-four"><i></i><b></b></div></div><div class="passenger-message"><span>↙</span> SAINDO <i></i> ENTRANDO <span>↗</span></div>` : ""}<div class="platform-edge"></div><div class="door-caption ${doorsOpen ? "open" : ""}">${doorsOpen ? "PORTAS ABERTAS" : "PORTAS FECHADAS"}</div></div>`;
+  return `<div class="platform illustrated-platform"><div class="station-sign">${currentRoute()[stationIndex]}</div><div class="platform-side ${currentPlatformSide()}"><span>${currentPlatformSide() === "right" ? "→" : "←"}</span><b>DESEMBARQUE</b><small>${platformSideLabel()}</small></div><div class="train-side fleet-${fleet.toLowerCase()} front-${theme.front} ${!stationary && (phase === "travelling" || phase === "arriving") ? "moving" : ""}" style="--fleet-body:${theme.body};--fleet-stripe:${theme.stripe};--fleet-accent:${theme.accent}"><div class="train-nose"><div class="driver-window"></div><div class="headlight"></div></div><div class="window"></div><div class="train-doors ${doorsOpen ? "open" : ""}"><span></span><span></span></div><div class="window"></div><div class="train-doors second ${doorsOpen ? "open" : ""}"><span></span><span></span></div><div class="fleet-mark company-${company}"><img src="${companyLogo()}" alt="Logotipo ${companyName()}"/><b>${fleet}</b></div></div>${doorsOpen && phase === "doors-open" ? `<div class="passenger-flow" aria-hidden="true"><div class="person exit person-one"><i></i><b></b></div><div class="person exit person-two"><i></i><b></b></div><div class="person enter person-three"><i></i><b></b></div><div class="person enter person-four"><i></i><b></b></div></div><div class="passenger-message"><span>↙</span> SAINDO <i></i> ENTRANDO <span>↗</span></div>` : ""}<div class="platform-edge"></div><div class="door-caption ${doorsOpen ? "open" : ""}">${doorsOpen ? "PORTAS ABERTAS" : "PORTAS FECHADAS"}</div></div>`;
 }
 
 function renderMap(): string {
@@ -271,8 +279,20 @@ function renderJourney(): void {
   const message = phaseMessage();
   const cameraLocked = phase !== "travelling";
   const drivePrompt = phase === "travelling" && driveStage === "await-accelerate" ? keyHint([accelerateKey], "acelerar") : phase === "travelling" && driveStage === "await-brake" ? keyHint([brakeKey], "parar") : `<div class="calm-wait">●　●　●</div>`;
-  const stageBody = phase === "challenge" ? renderChallenge() : `${trainArt()}<div class="view-pill">${view === "side" ? "LATERAL" : view === "interior" ? "INTERIOR" : "CABINE"}</div>${renderActionPrompt()}`;
-  shell(`<header class="journey-header"><div class="line-pill"><b>${line.id}</b>${line.name}</div><div class="station-copy"><span>${message.subtitle}</span><h1>${message.title}</h1></div><div class="header-menu"><button class="menu-toggle" aria-label="${headerMenuOpen ? "Fechar menu" : "Abrir menu"}" aria-expanded="${headerMenuOpen}">${headerMenuOpen ? "✕" : "☰"}</button><div class="header-actions ${headerMenuOpen ? "open" : ""}"><button class="home-button" aria-label="Voltar à tela inicial" title="Tela inicial">🏠</button><button class="settings-button" aria-label="Abrir configurações">⚙️</button><button class="sound-button" aria-label="Ligar ou desligar voz">${speechEnabled ? "🔊" : "🔇"}</button></div></div></header><section class="game-stage view-${view} ${phase === "challenge" ? "challenge-active" : ""}">${stageBody}</section>${renderMap()}<footer>${!cameraLocked ? keyHint(["↑","↓"], "mudar vista") : `<div class="camera-locked">👁️ Vista lateral na estação</div>`}${phase === "challenge" && challengeComplete ? `<div class="calm-wait">●　●　●</div>` : phase === "challenge" ? keyHint(["←","→"], "escolher") + keyHint(["ESPAÇO"], "confirmar") : phase === "travelling" ? drivePrompt : (phase === "waiting-open" || phase === "waiting-close") && actionReady ? keyHint(["ESPAÇO"], phase === "waiting-open" ? "abrir portas" : "fechar portas") : `<div class="calm-wait">●　●　●</div>`}</footer>${renderTouchActions()}${renderSettings()}`, "journey-shell");
+  const trainScene = () => {
+    if (!scene) return `${trainArt()}<div class="view-pill">${view === "side" ? "LATERAL" : view === "interior" ? "INTERIOR" : "CABINE"}</div>`;
+    const map = '<div data-journey-scene></div>';
+    if (!cameraLocked) return map;
+    const doorMotion = phase === "doors-open" ? "opening" : phase === "waiting-close" && !doorsOpen ? "closing" : "still";
+    return `<div class="rail-stop"><div class="rail-stop-map">${map}</div><section class="rail-stop-platform" aria-label="Trem parado na plataforma" data-door-motion="${doorMotion}">${platformArt(true)}</section></div>`;
+  };
+  const stageBody = phase === "challenge" ? renderChallenge() : trainScene() + renderActionPrompt();
+  shell(`<header class="journey-header"><div class="line-pill"><b>${line.id}</b>${line.name}</div><div class="station-copy"><span>${message.subtitle}</span><h1>${message.title}</h1></div><div class="header-menu"><button class="menu-toggle" aria-label="${headerMenuOpen ? "Fechar menu" : "Abrir menu"}" aria-expanded="${headerMenuOpen}">${headerMenuOpen ? "✕" : "☰"}</button><div class="header-actions ${headerMenuOpen ? "open" : ""}"><button class="home-button" aria-label="Voltar à tela inicial" title="Tela inicial">🏠</button><button class="settings-button" aria-label="Abrir configurações">⚙️</button><button class="sound-button" aria-label="Ligar ou desligar voz">${speechEnabled ? "🔊" : "🔇"}</button></div></div></header><section class="game-stage view-${view} ${phase === "challenge" ? "challenge-active" : ""}">${stageBody}</section>${renderMap()}<footer>${!cameraLocked ? keyHint(["↑","↓"], "mudar vista") : `<div class="camera-locked">👁️ ${scene ? "Vista da plataforma" : "Vista lateral na estação"}</div>`}${phase === "challenge" && challengeComplete ? `<div class="calm-wait">●　●　●</div>` : phase === "challenge" ? keyHint(["←","→"], "escolher") + keyHint(["ESPAÇO"], "confirmar") : phase === "travelling" ? drivePrompt : (phase === "waiting-open" || phase === "waiting-close") && actionReady ? keyHint(["ESPAÇO"], phase === "waiting-open" ? "abrir portas" : "fechar portas") : `<div class="calm-wait">●　●　●</div>`}</footer>${renderTouchActions()}${renderSettings()}`, scene ? "journey-shell map-journey" : "journey-shell");
+  const host = app.querySelector<HTMLElement>("[data-journey-scene]");
+  if (host) scene?.mount(host, {
+    line, route: currentRoute(), fleet, stationIndex, phase, view, doorsOpen,
+    platformSide: currentPlatformSide(), driveStage, travelSeconds, speed: speedKmh
+  });
 }
 
 function goToStart(): void {
@@ -307,6 +327,7 @@ function startJourney(startAt = 0): void {
 
 function updateSpeedPanel(): void {
   trainAudio.setMotion(speedKmh, speedTrend);
+  scene?.setSpeed(speedKmh);
   const number = document.querySelector<HTMLElement>("[data-speed]");
   const panel = document.querySelector<HTMLElement>(".speed-panel");
   const trend = document.querySelector<HTMLElement>("[data-trend]");
@@ -352,7 +373,7 @@ function accelerateTrain(): void {
   driveStage = "accelerating"; speedTrend = "accelerating"; trainAudio.setMotion(0, "accelerating"); render();
   queueSpeech(`Acelerando. Próxima estação: ${currentRoute()[stationIndex]}`);
   queueSpeech(`Next station: ${currentRoute()[stationIndex]}`, "en-US");
-  animateSpeed(0, 70, 2600, () => {
+  animateSpeed(0, 70, accelerationDuration, () => {
     driveStage = "cruising"; speedTrend = "cruising"; speedKmh = 70; render();
     journeyTimer = window.setTimeout(() => {
       driveStage = "await-brake"; render(); queueSpeech(`Aperte a tecla ${brakeKey} para parar`);
@@ -363,7 +384,7 @@ function accelerateTrain(): void {
 function brakeTrain(): void {
   driveStage = "braking"; speedTrend = "braking"; render();
   queueSpeech("Parando o trem");
-  animateSpeed(70, 0, 3000, arrive);
+  animateSpeed(70, 0, brakingDuration, arrive);
 }
 
 function arrive(): void {
@@ -468,7 +489,7 @@ function closeDoors(): void {
   trainAudio.playDoorClose();
   actionReady = false; doorsOpen = false; render(); save();
   journeyTimer = window.setTimeout(() => {
-    if (stationIndex >= currentRoute().length - 1) { localStorage.removeItem(SAVE_KEY); screen = "finished"; selection = 0; render(); queueSpeech("Chegamos ao terminal"); return; }
+    if (stationIndex >= currentRoute().length - 1) { localStorage.removeItem(saveKey); screen = "finished"; selection = 0; render(); queueSpeech("Chegamos ao terminal"); return; }
     stationIndex += 1;
     const kinds = enabledChallengeKinds();
     if (kinds.length === 0) { departNextStation(); return; }
@@ -479,10 +500,10 @@ function closeDoors(): void {
 function resumeJourney(saved: SaveGame): void {
   line = lines.find(item => item.id === saved.lineId) ?? lines[0]; fleet = line.fleets.includes(saved.fleetId) ? saved.fleetId : line.fleets[0]; direction = saved.direction;
   company = line.companyId;
-  startJourney(Math.min(saved.stationIndex + 1, line.stations.length - 1));
+  startJourney(resumeStationIndex(saved, currentRoute()));
 }
 
-document.addEventListener("keydown", event => {
+function handleKeydown(event: KeyboardEvent): void {
   if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(event.code) || event.key.toUpperCase() === accelerateKey || event.key.toUpperCase() === brakeKey) event.preventDefault();
   if (screen === "journey") {
     if (settingsOpen) { if (event.code === "Escape") { settingsOpen = false; render(); } return; }
@@ -515,9 +536,9 @@ document.addEventListener("keydown", event => {
   else if (screen === "line") { line = companyLines()[selection]; screen = "fleet"; selection = 0; render(); announceSelection(); }
   else if (screen === "fleet") { fleet = lineFleets()[selection]; screen = "direction"; selection = 0; render(); announceSelection(); }
   else if (screen === "direction") { direction = selection === 0 ? 1 : -1; startJourney(); }
-});
+}
 
-app.addEventListener("click", event => {
+function handleClick(event: MouseEvent): void {
   const target = event.target as HTMLElement;
   const homeAction = target.closest<HTMLButtonElement>("[data-home-action]");
   if (homeAction) { const saved = loadSave(); if (homeAction.dataset.homeAction === "continue" && saved) resumeJourney(saved); else { screen = "company"; selection = 0; render(); announceSelection(); } return; }
@@ -575,6 +596,13 @@ app.addEventListener("click", event => {
   }
   const controlOption = target.closest<HTMLButtonElement>(".control-option");
   if (controlOption) { randomDriveKeys = controlOption.dataset.random === "true"; localStorage.setItem("metro-aventura-random-keys", String(randomDriveKeys)); render(); }
-});
+}
 
-render();
+export function startMetroAdventure(journeyScene?: JourneyScene): void {
+  scene = journeyScene;
+  saveKey = scene ? "metro-no-mapa-save-v1" : SAVE_KEY;
+  screen = loadSave() ? "home" : "company";
+  document.addEventListener("keydown", handleKeydown);
+  app.addEventListener("click", handleClick);
+  render();
+}

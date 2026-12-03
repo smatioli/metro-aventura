@@ -58,7 +58,11 @@ export const lines: MetroLine[] = [
   },
   {
     id: "2", companyId: "metro", name: "Linha 2 Verde", color: "#148958", colorSoft: "#dff8e9",
-    stations: ["Vila Prudente", "Tamanduateí", "Sacomã", "Alto do Ipiranga", "Santos-Imigrantes", "Chácara Klabin", "Ana Rosa", "Paraíso", "Brigadeiro", "Trianon-Masp", "Consolação", "Clínicas", "Sumaré", "Vila Madalena"],
+    stations: [
+      "Penha", "Aricanduva", "Guilherme Giorgi", "Santa Isabel", "Vila Formosa", "Anália Franco", "Santa Clara", "Orfanato",
+      "Vila Prudente", "Tamanduateí", "Sacomã", "Alto do Ipiranga", "Santos-Imigrantes", "Chácara Klabin",
+      "Ana Rosa", "Paraíso", "Brigadeiro", "Trianon-Masp", "Consolação", "Clínicas", "Sumaré", "Vila Madalena"
+    ],
     fleets: ["A", "I", "J", "L"]
   },
   {
@@ -113,7 +117,7 @@ export const lines: MetroLine[] = [
   },
   {
     id: "15", companyId: "metro", name: "Linha 15 Prata", color: "#8a8d90", colorSoft: "#e8e9ea",
-    stations: ["Vila Prudente", "Oratório", "São Lucas", "Camilo Haddad", "Vila Tolstói", "Vila União", "Jardim Planalto", "Sapopemba", "Fazenda da Juta", "São Mateus", "Jardim Colonial"],
+    stations: ["Ipiranga", "Vila Prudente", "Oratório", "São Lucas", "Camilo Haddad", "Vila Tolstói", "Vila União", "Jardim Planalto", "Sapopemba", "Fazenda da Juta", "São Mateus", "Jardim Colonial", "Boa Esperança", "Jacu-Pêssego"],
     fleets: ["M", "S"]
   },
   {
@@ -177,6 +181,8 @@ export const platformSides: Record<LineId, Record<string, PlatformSide>> = {
     "Parada Inglesa": "right", "Tucuruvi": "right"
   },
   "2": {
+    "Penha": "right", "Aricanduva": "right", "Guilherme Giorgi": "right", "Santa Isabel": "right",
+    "Vila Formosa": "right", "Anália Franco": "right", "Santa Clara": "right", "Orfanato": "right",
     "Vila Prudente": "right", "Tamanduateí": "right", "Sacomã": "right", "Alto do Ipiranga": "right",
     "Santos-Imigrantes": "left", "Chácara Klabin": "left", "Ana Rosa": "left", "Paraíso": "right",
     "Brigadeiro": "left", "Trianon-Masp": "left", "Consolação": "left", "Clínicas": "right",
@@ -247,9 +253,9 @@ export const platformSides: Record<LineId, Record<string, PlatformSide>> = {
     "Engenheiro Goulart": "right", "Guarulhos-CECAP": "right", "Aeroporto-Guarulhos": "right"
   },
   "15": {
-    "Vila Prudente": "left", "Oratório": "left", "São Lucas": "left", "Camilo Haddad": "left",
+    "Ipiranga": "left", "Vila Prudente": "left", "Oratório": "left", "São Lucas": "left", "Camilo Haddad": "left",
     "Vila Tolstói": "left", "Vila União": "left", "Jardim Planalto": "left", "Sapopemba": "left",
-    "Fazenda da Juta": "left", "São Mateus": "left", "Jardim Colonial": "left"
+    "Fazenda da Juta": "left", "São Mateus": "left", "Jardim Colonial": "left", "Boa Esperança": "left", "Jacu-Pêssego": "left"
   },
   "17": {
     "Morumbi": "left", "Chucri Zaidan": "left", "Vila Cordeiro": "left", "Campo Belo": "left",

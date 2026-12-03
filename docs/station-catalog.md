@@ -30,20 +30,30 @@ Fonte institucional consultada em 2026-07-21: página “Linhas e Estações” 
 
 ## Linha 2-Verde
 
-1. Vila Prudente
-2. Tamanduateí
-3. Sacomã
-4. Alto do Ipiranga
-5. Santos–Imigrantes
-6. Chácara Klabin
-7. Ana Rosa
-8. Paraíso
-9. Brigadeiro
-10. Trianon–Masp
-11. Consolação
-12. Clínicas
-13. S. N. Sra. de Fátima–Sumaré
-14. Vila Madalena
+Trajeto jogável de Penha a Vila Madalena, incluindo as oito estações da [expansão da Linha 2-Verde](https://metro.sp.gov.br/obras/linha-2-verde/), conforme consulta ao Metrô de São Paulo em 2026-12-03.
+
+1. Penha (em construção)
+2. Aricanduva (em construção)
+3. Guilherme Giorgi (em construção)
+4. Santa Isabel (em construção)
+5. Vila Formosa (em construção)
+6. Anália Franco (em construção)
+7. Santa Clara (em construção)
+8. Orfanato (em construção)
+9. Vila Prudente
+10. Tamanduateí
+11. Sacomã
+12. Alto do Ipiranga
+13. Santos–Imigrantes
+14. Chácara Klabin
+15. Ana Rosa
+16. Paraíso
+17. Brigadeiro
+18. Trianon–Masp
+19. Consolação
+20. Clínicas
+21. S. N. Sra. de Fátima–Sumaré
+22. Vila Madalena
 
 ## Linha 3-Vermelha
 
@@ -68,19 +78,22 @@ Fonte institucional consultada em 2026-07-21: página “Linhas e Estações” 
 
 ## Linha 15-Prata
 
-Fonte institucional consultada em 2026-07-30: página “Linha 15-Prata” do Metrô de São Paulo. Estações atualmente em operação (a linha está em expansão, com previsão de chegar a 18 estações).
+Trajeto jogável de Ipiranga a Jacu-Pêssego, incluindo três estações da [expansão da Linha 15-Prata](https://www.metro.sp.gov.br/obras/linha-15-prata/), conforme consulta ao Metrô de São Paulo em 2026-12-03.
 
-1. Vila Prudente
-2. Oratório
-3. São Lucas
-4. Camilo Haddad
-5. Vila Tolstói
-6. Vila União
-7. Jardim Planalto
-8. Sapopemba
-9. Fazenda da Juta
-10. São Mateus
-11. Jardim Colonial
+1. Ipiranga (em construção)
+2. Vila Prudente
+3. Oratório
+4. São Lucas
+5. Camilo Haddad
+6. Vila Tolstói
+7. Vila União
+8. Jardim Planalto
+9. Sapopemba
+10. Fazenda da Juta
+11. São Mateus
+12. Jardim Colonial
+13. Boa Esperança (em construção)
+14. Jacu-Pêssego (em construção)
 
 ## Linha 4-Amarela — ViaMobilidade
 

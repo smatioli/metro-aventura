@@ -1,0 +1,7 @@
+# Cartografia do Metrô no Mapa
+
+O jogo usa o mesmo catálogo de linhas, estações e frotas do Metrô Aventura. A vista de condução, a panorâmica e a vista de plataforma mostram o mesmo trajeto em escalas diferentes. Nas paradas, o mapa divide a tela com a vista lateral do trem, usada para abrir as portas, acompanhar os passageiros e fechar as portas.
+
+- O mapa base usa [tiles do OpenStreetMap](https://www.openstreetmap.org/copyright), carregados conforme aparecem na tela. Sem acesso aos tiles, os trilhos e as estações continuam disponíveis sobre um fundo esquemático.
+- `src/games/metro-no-mapa/rail-geography.json` deriva de [`data/dist/network.geojson` de transporte-sp](https://github.com/roquerodrigo/transporte-sp/blob/main/data/dist/network.geojson), obtido em 2026-12-03 (SHA-256 `6290cbfbceb9bfd85df812dfa7e334ad1d0276f22c8c1145465ffa412b77d0fe`). Foram selecionadas as linhas e estações presentes no jogo, mantidos os nomes do catálogo e simplificados os traçados. Os dados geográficos derivados seguem a licença [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), com atribuição a GeoSampa, OpenStreetMap e transporte-sp. [Créditos das fontes](https://github.com/roquerodrigo/transporte-sp/blob/main/NOTICE.md).
+- A aproximação inicial ao terminal é ilustrativa. Os pares Palmeiras–Barra Funda/Lapa e Lapa/Domingos de Moraes (Linha 8) e Brás/Tatuapé (Linha 12) usam ligações diretas entre as estações quando o traçado disponível tem lacunas.

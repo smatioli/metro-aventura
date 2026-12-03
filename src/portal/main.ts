@@ -26,6 +26,15 @@ app.innerHTML = `
         </div>
       </a>
 
+      <a class="game-card rail-map-card" href="/metro-no-mapa/">
+        <div class="rail-map-illustration" aria-hidden="true"><span></span><span></span><span></span><b>🚇</b></div>
+        <div class="card-copy">
+          <h2>Metrô<br>no Mapa</h2>
+          <p>Conduza o trem por São Paulo e acompanhe as estações no mapa de ruas.</p>
+          <strong>JOGAR AGORA <span>→</span></strong>
+        </div>
+      </a>
+
       <a class="game-card news-card" href="/quem-e-quem/">
         <span class="status available">DISPONÍVEL</span>
         <div class="news-illustration" aria-hidden="true">
