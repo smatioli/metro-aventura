@@ -57,7 +57,7 @@ function selection(): string {
       const side = chosen.indexOf(t.id);
       return `<button class="club-option ${side !== -1 ? 'selected' : ''}" data-team="${t.id}" aria-pressed="${side !== -1}" aria-label="${escape(t.name)}${side !== -1 ? `, Time ${side + 1}, clique para remover` : ''}" ${side === -1 && chosen[0] && chosen[1] ? 'disabled' : ''}>${badge(t)}<span>${escape(t.name)}</span>${side !== -1 ? `<b>Time ${side + 1}</b>` : ''}</button>`;
     }).join('')}</div></section>
-    <div class="selection-footer"><p>Brasileirão Série A · Escalações com fontes e datas</p><button class="primary" id="preview" ${!chosen[0] || !chosen[1] ? 'disabled' : ''}>Ver os times <span>→</span></button></div>`;
+    <div class="selection-footer"><p>Brasileirão Séries A e B · Escalações com fontes e datas</p><button class="primary" id="preview" ${!chosen[0] || !chosen[1] ? 'disabled' : ''}>Ver os times <span>→</span></button></div>`;
 }
 function preview(): string {
   return `<section class="section-heading"><p class="eyebrow">TUDO PRONTO PARA ENTRAR EM CAMPO</p><h1>Os escalados</h1><p>Conheça os jogadores. Quando quiser, dê o apito inicial.</p></section><div class="pitches">${pitch(team(0))}${pitch(team(1))}</div><div class="actions"><button id="change">← Trocar times</button><button class="primary" id="start">▶ Começar partida</button></div>`;

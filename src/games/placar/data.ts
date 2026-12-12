@@ -9,7 +9,7 @@ export interface Team {
   matchDate: string;
 }
 
-// Retratos de partidas pesquisadas em 26/10/2026. Não são atualizados automaticamente.
+// Retratos de partidas de referência. Não são atualizados automaticamente.
 // As posições são agrupamentos visuais; alas e pontas podem variar de função.
 function team(id: string, name: string, shortName: string, color: string, matchDate: string, source: string, rows: [string, string, string, string]): Team {
   const positions: Position[] = ['GOL', 'DEF', 'MEI', 'ATA'];
@@ -23,6 +23,7 @@ const santos = 'https://www.santosfc.com.br/heroico-santos-fc-busca-empate-em-1-
 const vitoria = 'https://simnoticias.com.br/cnn-brasil/vitoria-x-athletico-pr-escalacoes-e-onde-assistir-ao-jogo-do-brasileirao/';
 const vasco = 'https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/10/24/vasco-vira-em-2-min-frustra-seedorf-e-afunda-corinthians-em-jogo-dramatico.amp.htm';
 const inter = 'https://www.lance.com.br/botafogo/botafogo-tem-uma-mudanca-para-enfrentar-o-internacional-veja-escalacao.html';
+const sportJuventude = 'https://www.juventude.com.br/blog/em-recife-juventude-sofre-reves-na-serie-b-do-campeonato-brasileiro';
 
 export const teams: Team[] = [
   team('athletico-pr', 'Athletico-PR', 'CAP', '#b91c32', '2026-10-24', vitoria, ['Mycael', 'Bruno Baldini|Aguirre|Esquivel', 'Gilberto Moraes|Luiz Gustavo|Jadson|João Cruz|Mendoza', 'Leozinho|Viveros']),
@@ -37,12 +38,14 @@ export const teams: Team[] = [
   team('fluminense', 'Fluminense', 'FLU', '#8b2444', '2026-10-24', fluminense, ['Fábio', 'Guga|Ignácio|Igor Rabello|Guilherme Arana', 'Hércules|Nonato|Paulo Henrique Ganso', 'Wesley Natã|Kevin Serna|Hulk']),
   team('gremio', 'Grêmio', 'GRE', '#167bb8', '2026-10-18', 'https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-c/2026/gremio-x-cruzeiro/832197?view=escalacao', ['Weverton', 'Diego Caito|Gustavo Martins|Kannemann|Marlon', 'Danilo Barbosa|Villasanti|Krovinović', 'Pavón|Amuzu|Carlos Vinícius']),
   team('internacional', 'Internacional', 'INT', '#bd253b', '2026-10-24', inter, ['Kauan Jesus', 'Bruno Gomes|Maripán|Juninho', 'Aguirre|Ronaldo|Thiago Maia|Matheus Bahia|Alan Patrick|Bernabei', 'Alerrandro']),
+  team('juventude', 'Juventude', 'JUV', '#167546', '2026-09-19', sportJuventude, ['Jandrei', 'Rodrigo Sam|Titi|Gabriel Pinheiro', 'Aderlan|Lucas Mineiro|Mandaca|Gabriel Pires|Diogo Barbosa', 'Fábio Lima|Alisson Safira']),
   team('mirassol', 'Mirassol', 'MIR', '#6a7d16', '2026-10-24', spfc, ['Walter', 'Igor Formiga|João Victor|Willian Machado|Reinaldo', 'Neto Moura|Denilson|Eduardo', 'Alesson|Bruno Santos|Edson Carioca']),
   team('palmeiras', 'Palmeiras', 'PAL', '#16784b', '2026-10-24', bragantino, ['Carlos Miguel', 'Bruno Fuchs|Gustavo Gómez|Barboza', 'Giay|Marlon Freitas|Lucas Evangelista|Arthur|Maurício', 'Jhon Arias|Ramón Sosa']),
   team('bragantino', 'Red Bull Bragantino', 'RBB', '#b22d42', '2026-10-24', bragantino, ['Tiago Volpi', 'Ryan|Alix Vinícius|Guzmán Rodríguez|Juninho Capixaba', 'Fabinho|Matheus Fernandes|Lucas Barbosa', 'Fernando|Isidro Pitta|Herrera']),
   team('remo', 'Remo', 'REM', '#243b76', '2026-10-23', 'https://www.remo100porcento.com/futebol-profissional/2026/cruzeiro-mg-x-remo-confira-as-escalacoes-oficiais-para-o-jogo-no-mineirao', ['Marcelo Rangel', 'Marcelinho|Marllon|Zé Ivaldo|Marlon', 'Zé Welison|Patrick|Zé Ricardo', 'Galeano|Eduardo Melo|Jajá']),
   team('santos', 'Santos', 'SAN', '#465363', '2026-10-24', santos, ['Diógenes', 'Rodinei|João Alencar|Luan Peres|Barreal', 'Gustavo Henrique|Gabriel Bontempo|Neymar Jr.', 'Coutinho|Everton|Gabriel Barbosa']),
   team('sao-paulo', 'São Paulo', 'SAO', '#b82a3e', '2026-10-24', spfc, ['Rafael', 'Newton|Arboleda|Osorio', 'Pedro Lima|Bobadilla|Djhordney|Marcos Antônio|Iago', 'Lucas Moura|Luciano']),
+  team('sport-recife', 'Sport Recife', 'SPO', '#b91c32', '2026-09-19', sportJuventude, ['Thiago Couto', 'Augusto Pucci|Marcelo Benevenuto|Marcelo Ajul|Raí Lopes', 'Willian Oliveira|Fernando Sobral|Diego Hernández', 'Barletta|Kervin|Perotti']),
   team('vasco', 'Vasco', 'VAS', '#343942', '2026-10-24', vasco, ['Léo Jardim', 'Puma Rodríguez|Saldivia|Robert Renan|Cuiabano', 'Santiago Sosa|Thiago Mendes|Lescano', 'Colidio|Andrés Gómez|Bruno Duarte']),
   team('vitoria', 'Vitória', 'VIT', '#b7283f', '2026-10-24', vitoria, ['Lucas Arcanjo', 'Mateus Silva|Brítez|Luan Cândido|Jamerson', 'Caíque Gonçalves|Emmanuel Martínez|Matheuzinho', 'Erick|Diego Tarzia|Renato Kayzer']),
 ];

@@ -1,6 +1,6 @@
 # Placar — escalações de referência
 
-Pesquisa realizada em **26/10/2026**, para o Brasileirão Série A masculino de 2026. Os [20 participantes foram conferidos na CBF](https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026).
+O catálogo inicial foi pesquisado em **26/10/2026** e inclui os [20 participantes do Brasileirão Série A masculino de 2026](https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026). Sport Recife e Juventude foram acrescentados com escalações da Série B em **12/12/2026**.
 
 Cada time em `src/games/placar/data.ts` contém os 11 titulares de uma partida identificada abaixo, com data e link de origem. São retratos de partidas recentes encontradas na pesquisa, **não uma garantia de que esta seja a última escalação de todos os clubes**. O site é estático e não consulta escalações ao vivo. Não foram misturados titulares de partidas diferentes para inventar um “time ideal”. Substitutos entre parênteses nas fichas foram excluídos.
 
@@ -20,9 +20,10 @@ As quatro posições do jogo (GOL, DEF, MEI, ATA) são agrupamentos de apresenta
 | Remo | Cruzeiro 1 × 0 Remo, 23/10/2026 | [Remo 100%](https://www.remo100porcento.com/futebol-profissional/2026/cruzeiro-mg-x-remo-confira-as-escalacoes-oficiais-para-o-jogo-no-mineirao) atribui os dados ao Clube do Remo, Cruzeiro e CBF; [Band](https://www.band.com.br/esportes/futebol/brasileirao-serie-a/cruzeiro-x-remo-veja-escalacoes-para-jogo-do-brasileirao) confirma os mesmos 11. |
 | Internacional, Botafogo | Internacional 3 × 0 Botafogo, 24/10/2026 | [Lance](https://www.lance.com.br/botafogo/botafogo-tem-uma-mudanca-para-enfrentar-o-internacional-veja-escalacao.html) publica as escalações confirmadas. [Relato oficial do Inter](https://pub.internacional.com.br/noticias/masculino/inter-goleia-o-botafogo-com-show-da-torcida) confirma a partida e seus participantes citados; [CBF](https://www.cbf.com.br/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2026/internacional-x-botafogo/832207). |
 | Vasco, Corinthians | Vasco 3 × 2 Corinthians, 24/10/2026 | [Ficha pós-jogo do UOL](https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/10/24/vasco-vira-em-2-min-frustra-seedorf-e-afunda-corinthians-em-jogo-dramatico.amp.htm) lista ambos os titulares; [cobertura oficial da FERJ](https://fferj.com.br/partidas/6386) confirma partida, jogadores em campo e substituições. |
+| Sport Recife, Juventude | Sport Recife 2 × 1 Juventude, 19/09/2026 | [Ficha oficial do Juventude](https://www.juventude.com.br/blog/em-recife-juventude-sofre-reves-na-serie-b-do-campeonato-brasileiro) lista os titulares dos dois times. Escudos publicados pela CBF nas páginas do [Sport Recife](https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-b/2026/20010) e do [Juventude](https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-b/2026/20027). |
 
 ## Limite da verificação
 
 A prioridade foi usar fichas publicadas pelos próprios clubes e pela CBF. Para seis clubes (Cruzeiro, Remo, Internacional, Botafogo, Vasco e Corinthians), a lista completa depende também de cobertura jornalística: anúncios sociais, imagens das fichas e páginas da CBF não ficaram integralmente acessíveis em texto. Isso está explicitado acima para permitir revisão; não tratar essas linhas como transcrição direta de súmula oficial. Athletico e Vitória têm anúncios oficiais incorporados na cobertura. Nenhuma escalação descrita como apenas “provável” foi usada como se fosse confirmada.
 
-Para atualizar: escolher uma partida já disputada, conferir os 11 iniciais (sem substitutos), atualizar `players`, `matchDate`, `source` e esta tabela juntos; validar os testes de integridade dos 20 times.
+Para atualizar uma escalação, escolha uma partida já disputada e confira os 11 titulares. Atualize `players`, `matchDate`, `source` e esta tabela juntos e rode os testes de integridade do catálogo.
