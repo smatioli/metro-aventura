@@ -1,4 +1,5 @@
 import "./style.css";
+import { polo } from "../games/painel-do-carro/data";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
 
@@ -126,7 +127,7 @@ app.innerHTML = `
       </a>
       <a class="game-card car-card-tile" href="/painel-do-carro/">
         <span class="status available">DISPONÍVEL</span>
-        <div class="car-illustration" aria-hidden="true"><span>D6</span><b>80<small>km/h</small></b></div>
+        <div class="car-illustration" aria-hidden="true"><span>D6</span><b>${polo.maxSpeed}<small>km/h</small></b></div>
         <div class="card-copy">
           <span class="game-number">JOGO 08</span>
           <h2>Painel do carro</h2>
