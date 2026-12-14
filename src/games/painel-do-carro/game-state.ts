@@ -11,5 +11,5 @@ export function gearForSpeed(speed: number): number {
 export function rpmForSpeed(speed: number): number {
   const gear = gearForSpeed(speed);
   const start = gear === 1 ? 0 : polo.gearThresholds[gear - 2];
-  return 850 + (speed - start) * 95;
+  return 1000 + (speed - start) * 95;
 }

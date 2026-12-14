@@ -11,25 +11,42 @@ let lastTime = 0;
 const heldKeys = new Set<string>();
 let pointerHeld = false;
 const accelerating = () => pointerHeld || heldKeys.size > 0;
+const speedometerMax = 260;
+const tachometerMax = 8000;
+
+function dialAngle(value: number, max: number): number {
+  return 140 + value / max * 260;
+}
+
+function needleTransform(value: number, max: number): string {
+  return `rotate(${dialAngle(value, max)} 160 160)`;
+}
 
 function dial(kind: "rpm" | "speed"): string {
-  const max = kind === "rpm" ? 8 : 260;
-  const steps = kind === "rpm" ? 8 : 13;
+  const isRpm = kind === "rpm";
+  const max = isRpm ? tachometerMax : speedometerMax;
+  const labelStep = isRpm ? 1000 : 20;
+  const minorTicks = isRpm ? 8 : 4;
+  const labelCount = max / labelStep;
+  const tickCount = labelCount * minorTicks;
   const point = (angle: number, radius: number) => {
     const radians = angle * Math.PI / 180;
     return [160 + Math.cos(radians) * radius, 160 + Math.sin(radians) * radius];
   };
-  const ticks = Array.from({ length: 65 }, (_, i) => {
-    const angle = 140 + i * 260 / 64;
-    const a = point(angle, i % 8 === 0 ? 128 : 137);
+  const ticks = Array.from({ length: tickCount + 1 }, (_, i) => {
+    const value = i * labelStep / minorTicks;
+    const angle = dialAngle(value, max);
+    const a = point(angle, i % minorTicks === 0 ? 128 : 137);
     const b = point(angle, 144);
-    return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${kind === "rpm" && i > 47 ? "#ff4c54" : "#6494ff"}" stroke-width="2"/>`;
+    return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${isRpm && value >= 6000 ? "#ff4c54" : "#6494ff"}" stroke-width="2"/>`;
   }).join("");
-  const numbers = Array.from({ length: steps + 1 }, (_, i) => {
-    const p = point(140 + i * 260 / steps, 114);
-    return `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="central">${Math.round(i * max / steps)}</text>`;
+  const numbers = Array.from({ length: labelCount + 1 }, (_, i) => {
+    const value = i * labelStep;
+    const p = point(dialAngle(value, max), 114);
+    return `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="central">${isRpm ? value / 1000 : value}</text>`;
   }).join("");
-  return `<div class="car-dial"><svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="148" class="dial-ring"/>${ticks}${numbers}<g id="${kind}-needle"><path d="M 166 164 L 51 68 L 157 154 Z" fill="#ffe5d9"/></g></svg><div class="dial-value"><strong id="${kind}-value">${kind === "rpm" ? "D1" : "0"}</strong><span>${kind === "rpm" ? "rpm × 1000" : "km/h"}</span></div></div>`;
+  const initialValue = isRpm ? rpmForSpeed(0) : 0;
+  return `<div class="car-dial"><svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="148" class="dial-ring"/>${ticks}${numbers}<g id="${kind}-needle" transform="${needleTransform(initialValue, max)}"><path class="dial-needle" d="M 152 154 L 303 160 L 152 166 Z"/></g></svg><div class="dial-value"><strong id="${kind}-value">${isRpm ? "D1" : "0"}</strong><span>${isRpm ? "rpm × 1000" : "km/h"}</span></div></div>`;
 }
 
 function selection(): void {
@@ -73,10 +90,11 @@ function drive(): void {
     speed = nextSpeed(speed, accelerating(), delta);
     distance += speed * delta / 3600;
     if (speed > 0) elapsed += delta;
-    speedValue.textContent = String(Math.round(speed));
+    const displayedSpeed = Math.round(speed);
+    speedValue.textContent = String(displayedSpeed);
     gearValue.textContent = `D${gearForSpeed(speed)}`;
-    speedNeedle.setAttribute("transform", `rotate(${-100 + speed / 260 * 260} 160 160)`);
-    rpmNeedle.setAttribute("transform", `rotate(${-100 + rpmForSpeed(speed) / 8000 * 260} 160 160)`);
+    speedNeedle.setAttribute("transform", needleTransform(displayedSpeed, speedometerMax));
+    rpmNeedle.setAttribute("transform", needleTransform(rpmForSpeed(speed), tachometerMax));
     tripTime.textContent = `${Math.floor(elapsed / 3600)}:${String(Math.floor(elapsed / 60) % 60).padStart(2, "0")}`;
     tripDistance.textContent = distance.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const message = speed >= polo.maxSpeed ? `Velocidade máxima: ${polo.maxSpeed} km/h` : accelerating() ? "Acelerando" : speed > 0 ? "Desacelerando" : "Pronto para acelerar";

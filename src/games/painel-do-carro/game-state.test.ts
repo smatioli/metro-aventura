@@ -18,6 +18,7 @@ describe("Painel do carro", () => {
     expect([69, 54, 39, 24, 11, 0].map(gearForSpeed)).toEqual([5, 4, 3, 2, 1, 1]);
   });
   it("aumenta o giro ao acelerar e baixa o giro ao subir de marcha", () => {
+    expect(rpmForSpeed(0)).toBe(1000);
     expect(rpmForSpeed(10)).toBeGreaterThan(rpmForSpeed(0));
     expect(rpmForSpeed(12)).toBeLessThan(rpmForSpeed(11));
   });

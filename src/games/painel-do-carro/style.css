@@ -27,6 +27,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #97c3ff; outline-offs
 .car-dial svg { display: block; width: 100%; overflow: visible; }
 .dial-ring { stroke: #3367d3; stroke-width: 2; fill: #0a0e14; }
 .car-dial svg text { fill: #efded8; font-size: 16px; font-style: italic; }
+.dial-needle { fill: #63d6ff; fill-opacity: 0.65; }
 .dial-value { position: absolute; inset: 42% 0 auto; text-align: center; color: #ffe2d8; }
 .dial-value strong { display: block; font-size: clamp(26px, 5vw, 62px); line-height: 1; font-weight: 400; font-variant-numeric: tabular-nums; }
 .dial-value > span { display: block; margin-top: 8px; font-size: clamp(9px, 1.2vw, 14px); }
