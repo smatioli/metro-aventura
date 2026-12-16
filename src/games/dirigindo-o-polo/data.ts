@@ -8,4 +8,5 @@ export const routeDefinitions: readonly RouteDefinition[] = [
   {id:'casa-vo-fatima',name:'Casa da vó Fátima',icon:'🌷',destination:'Casa da vó Fátima',file:'casa-vo-fatima.geojson'},
   {id:'estadio-morumbi',name:'Estádio Morumbi',icon:'⚽',destination:'Estádio Morumbi',file:'estadio-morumbi.geojson'},
   {id:'escola-augusto-figueiredo',name:'Escola Augusto Figueiredo',icon:'🏫',destination:'Escola Augusto Figueiredo',file:'escola-augusto-figueiredo.geojson'},
+  {id:'rota-nova',name:'Rota nova',icon:'🚗',destination:'Rua Professor João de Oliveira Torres',file:'rota-nova.geojson'},
 ];

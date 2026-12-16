@@ -14,12 +14,15 @@ O cadastro fica em `src/games/dirigindo-o-polo/data.ts`. O conteúdo dos GeoJSON
 | Casa da vó Fátima | `public/routes/casa-vo-fatima.geojson` | 478/478 |
 | Estádio Morumbi | `public/routes/estadio-morumbi.geojson` | 753/753 |
 | Escola Augusto Figueiredo | `public/routes/escola-augusto-figueiredo.geojson` | 111/111 |
+| Rota nova | `public/routes/rota-nova.geojson` | 28/28 |
 
 Coordenadas são projetadas em metros locais; pontos repetidos são removidos para evitar trechos de comprimento zero. Cada passeio tem arquivos `<id>-streets.json` (mapa) e `<id>-navigation.json` (nome da via por trecho, fonte, licença, data e índices sem correspondência). Os nomes estão preenchidos em todos os trechos por associação automática, sem revisão manual de cada via.
 
 O mapa e os nomes vêm do OpenStreetMap. As rotas de ida ao Instituto TEA, às duas casas das avós e ao Estádio Morumbi usam dados consultados na Overpass API em 2026-11-07. O passeio da escola usa recortes baixados pela API do OpenStreetMap em 2026-11-28. Na volta do Instituto TEA, os recortes foram baixados em 2026-12-15. Para sete vias que apareciam com o mesmo nome, o preparo recuperou os nomes anteriores pelo histórico do [conjunto de alterações 182443691](https://www.openstreetmap.org/changeset/182443691).
 
 A atribuição e a [licença ODbL](https://opendatacommons.org/licenses/odbl/1-0/) aparecem no jogo. O preparo seleciona vias com `highway` e `name` em um corredor ao redor do percurso e exclui vias exclusivamente de pedestres ou ciclistas da associação de nomes. O mapa mostra as ruas do corredor e o trajeto.
+
+A Rota nova usa dados baixados pela API do OpenStreetMap em 2026-12-16. O percurso sai da Rua Dona Januária e termina na Rua Professor João de Oliveira Torres.
 
 Para preparar dados novamente:
 
